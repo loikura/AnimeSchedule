@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <style>html{background:#e1f0f0;color-scheme:light}html[data-route-cut="loading"]::before{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;background:#030305}</style>
+  <script src="/route.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e1f0f0">
+  <title>时间线 · オタクのひみつきち</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/site-dock.css">
+  <script type="module" src="/site-dock.js"></script>
+  <link rel="stylesheet" href="/timeline.css?v=20261207.2">
+  <script type="module" src="/timeline.js?v=20261207.2"></script>
+  <script type="module" src="/pet-widget.js"></script>
+</head>
+<body class="timeline-document">
+<div class="site-header-reveal">
+  <button class="site-header-edge" type="button" aria-label="显示顶部工具栏" aria-controls="site-toolbar" aria-expanded="false"></button>
+<header class="site-header" id="site-toolbar" inert>
+  <div class="shell header-inner">
+    <a class="brand" href="/#top" data-route aria-label="オタクのひみつきち首页"><img class="brand-avatar" src="/media/site-avatar.webp" alt="" width="32" height="32"><span lang="ja">オタクのひみつきち</span></a>
+    <div class="header-actions">
+      <button class="manage-button" id="manage" type="button"><span id="manage-label">站长入口</span></button>
+    </div>
+  </div>
+</header>
+</div>
+<div class="site-dock">
+  <div class="site-dock-paper">
+    <button class="site-dock-tab" type="button" aria-controls="site-dock-links" aria-expanded="false">导航</button>
+    <nav class="site-dock-links" id="site-dock-links" aria-label="主导航" inert>
+      <a href="/#top" data-route>首页</a>
+      <a href="/collection" data-route>动漫碎碎念</a>
+      <a href="/screening" data-route>放映室</a>
+      <a href="/studio" data-route>制作站</a>
+      <a href="/ratings" data-route>番剧评分</a>
+      <a href="/timeline" data-route aria-current="page">时间线</a>
+      <a href="/about" data-route>关于小站</a>
+      <button class="site-dock-tools" type="button" id="site-dock-tools" aria-controls="site-toolbar">站点工具</button>
+    </nav>
+  </div>
+</div>
+<main class="shell timeline-page" aria-labelledby="timeline-title">
+  <h1 class="sr-only" id="timeline-title">时间线</h1>
+  <header class="timeline-heading">
+    <p id="timeline-range">未来七天番剧排期 · 北京时间</p>
+    <form class="timeline-search" id="timeline-search" role="search">
+      <input type="search" id="timeline-keyword" aria-label="输入番剧名称" placeholder="搜索番名，查看单部番剧排期" maxlength="100" required>
+      <button class="outline" type="submit">搜番</button>
+      <button class="outline" type="button" id="timeline-reset" hidden>返回七天排期</button>
+    </form>
+    <div class="timeline-controls" aria-label="移动时间线">
+      <select id="timeline-jump" aria-label="跳到日期" aria-controls="timeline-scroll" disabled><option value="">选择日期</option></select>
+      <button class="outline" type="button" id="timeline-back" aria-controls="timeline-scroll" disabled>‹ <span class="sr-only">向前滚动</span></button>
+      <button class="outline" type="button" id="timeline-forward" aria-controls="timeline-scroll" disabled>› <span class="sr-only">向后滚动</span></button>
+    </div>
+  </header>
+  <section class="timeline-matches" id="timeline-matches" aria-label="搜索结果" hidden>
+    <p id="timeline-search-status" role="status"></p>
+    <ul id="timeline-results"></ul>
+  </section>
+  <p id="timeline-status" role="status">正在读取播出排期…</p>
+  <div class="timeline-scroll" id="timeline-scroll" tabindex="0" role="region" aria-label="未来七天播出刻度" hidden>
+    <ol class="timeline-days" id="timeline-days"></ol>
+  </div>
+  <button class="outline timeline-more" type="button" id="timeline-more" hidden>加载后续排期</button>
+  <p class="timeline-source"><a href="https://anichart.net/airing" target="_blank" rel="noopener noreferrer">AniList 播出排期</a> · <a href="https://github.com/microsoft/timelinestoryteller" target="_blank" rel="noopener noreferrer">Timeline Storyteller</a></p>
+</main>
+<footer><div class="shell footer-inner">
+  <a class="brand" href="/#top" data-route><img class="brand-avatar" src="/media/site-avatar.webp" alt="" width="32" height="32"><span lang="ja">オタクのひみつきち</span></a>
+  <ul class="site-source-links" aria-label="素材来源"></ul>
+</div></footer>
+  <dialog id="login-dialog" aria-labelledby="login-title">
+    <form id="login-form">
+      <div class="dialog-heading"><h2 id="login-title">站长入口</h2><button type="button" class="close" data-close aria-label="关闭">×</button></div>
+      <label>后台访问密钥<input id="key" type="password" required maxlength="256" autocomplete="current-password"></label>
+      <p class="form-error" id="login-error" role="alert"></p>
+      <div class="dialog-actions"><button class="primary" type="submit">进入后台</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
