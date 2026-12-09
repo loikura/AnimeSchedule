@@ -22,7 +22,7 @@ export function chronologicalDay(start, entries) {
 
 export function bindTimelineWheel(scroll) {
   let idle;
-  scroll.addEventListener('wheel', event => {
+  function onWheel(event) {
     if (event.ctrlKey || event.metaKey || event.shiftKey || !event.deltaY ||
       Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
     const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
@@ -36,5 +36,11 @@ export function bindTimelineWheel(scroll) {
     scroll.scrollLeft = next;
     clearTimeout(idle);
     idle = setTimeout(() => { delete scroll.dataset.wheeling; }, 160);
-  }, { passive: false });
+  }
+  scroll.addEventListener('wheel', onWheel, { passive: false });
+  return () => {
+    scroll.removeEventListener('wheel', onWheel);
+    clearTimeout(idle);
+    delete scroll.dataset.wheeling;
+  };
 }
